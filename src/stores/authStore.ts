@@ -170,31 +170,16 @@ function applyRegistrationResponse(response: RegistrationData): void {
 export async function register(
   payload: RegistrationFormData,
 ): Promise<RegistrationData> {
-  userStore.update((s) => ({ ...s, isLoading: true, error: null }));
-
-  try {
-    const res = await authService.terminal_registration(payload);
-    if (res.code !== "SUCCESS") {
-      throw new Error(res.message);
-    }
-
-    const data: RegistrationData = await res.payload;
-
-    if (data.terminal) {
-      data.terminal.code = data.terminal.name ?? payload.termcode;
-    } else {
-      data.terminal = { name: payload.termcode };
-    }
-
-    applyRegistrationResponse(data);
-    return res.payload;
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Registration failed";
-    registrationStore.update((s) => ({ ...s, error: message }));
-    throw err;
-  } finally {
-    registrationStore.update((s) => ({ ...s, isLoading: false }));
+  const res = await authService.terminal_registration(payload);
+  if (res.code !== "SUCCESS") {
+    throw new Error(res.message);
   }
+
+  const terminal = res.payload.terminal ?? { name: payload.termcode };
+  return {
+    ...res.payload,
+    terminal: { ...terminal, code: terminal.code ?? terminal.name ?? payload.termcode },
+  };
 }
 
 /**
@@ -202,31 +187,12 @@ export async function register(
  * POST /api/auth/login
  */
 export async function login(payload: LoginFormData): Promise<LoginData> {
-  authStore.update((state) => ({ ...state, is_authenicated: false }))
-  userStore.update(() => ({ profile: null, isOnline: false, isLoading: true, error: null }));
-
-  try {
-    const res = await authService.login(payload);
-    if (res.code !== 0 && res.code !== "SUCCESS") {
-      throw new Error(res.message);
-    }
-
-    const data: LoginData = await res.payload;
-
-    applyAuthResponse({
-      token: data.access_token!,
-      expires_in: data.expires_in!,
-      is_authenticated: true,
-    });
-
-    return res.payload;
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Registration failed";
-    registrationStore.update((s) => ({ ...s, error: message }));
-    throw err;
-  } finally {
-    registrationStore.update((s) => ({ ...s, isLoading: false }));
+  const res = await authService.login(payload);
+  if (res.code !== 0 && res.code !== "SUCCESS") {
+    throw new Error(res.message);
   }
+
+  return res.payload;
 }
 
 /**

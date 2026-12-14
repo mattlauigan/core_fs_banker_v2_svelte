@@ -6,6 +6,7 @@
   "scripts": {
     "start": "vite --port 3000",
     "dev": "vite dev",
+    "mock:auth": "json-server db.json --host 127.0.0.1 --port 3001",
     "build": "vite build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",

@@ -23,7 +23,7 @@ export const actions: Actions = {
     } catch (error) {
       console.error("Login error:", error);
       return fail(400, {
-        message: error instanceof Error ? error.message : "Registration failed",
+        message: error instanceof Error ? error.message : "Login failed",
       });
     }
   },

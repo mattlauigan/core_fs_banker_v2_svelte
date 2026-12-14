@@ -91,7 +91,7 @@
   }
 </script>
 
-<div class="_user_panel_container">
+<div class="_user_panel_container drop-shadow-lg z-50">
   <div
     class="_user_panel"
     onmouseenter={toggelUserPanel}

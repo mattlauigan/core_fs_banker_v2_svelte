@@ -2,7 +2,7 @@
   import Button from "$components/primitives/Button.svelte";
   import DialogWindow from "$components/layouts/DialogWindow.svelte";
   import TextInput from "$components/primitives/TextInput.svelte";
-  import type { ActionResult } from "@sveltejs/kit";
+  import type { SubmitFunction } from "@sveltejs/kit";
   import type { RegistrationData } from "$lib/ts/data/terminal";
   import { AuthPath } from "$lib/ts/enums/path/auth";
   import { ModalTypeEnum } from "$lib/ts/enums/modal";
@@ -13,14 +13,32 @@
 
   let message: string = $state("Terminal Registration Successful");
   let isRegistered = $derived($registrationStore.isRegistered);
+  let isSubmitting = $state(false);
+  let submitError = $state("");
 
-  function executePostRegistration() {
-    return async ({ result }: { result: ActionResult }) => {
-      if (result.type === "success") {
-        saveRegFromServer(result.data as RegistrationData);
+  const executePostRegistration: SubmitFunction<RegistrationData, { message: string }> = ({ cancel }) => {
+    if (isSubmitting) {
+      cancel();
+      return;
+    }
+
+    isSubmitting = true;
+    submitError = "";
+
+    return async ({ result, update }) => {
+      try {
+        if (result.type === "success" && result.data) {
+          saveRegFromServer(result.data);
+        } else if (result.type === "failure") {
+          submitError = result.data?.message ?? "Registration failed";
+        } else {
+          await update({ reset: false });
+        }
+      } finally {
+        isSubmitting = false;
       }
     };
-  }
+  };
 
   function onDialogRender() {
     goto(AuthPath.login, { replaceState: true });
@@ -55,6 +73,7 @@
         method="POST"
         action="?/handleRegister"
         use:enhance={executePostRegistration}
+        aria-busy={isSubmitting}
       >
         <TextInput
           id="username"
@@ -71,8 +90,17 @@
           required
         />
 
-        <Button type="submit" label="Terminal Registration" variant="primary" />
+        <Button
+          type="submit"
+          label={isSubmitting ? "Registering terminal…" : "Terminal Registration"}
+          variant="primary"
+          isLoading={isSubmitting}
+        />
       </form>
+      <span class="sr-only" role="status">{isSubmitting ? "Registering terminal…" : ""}</span>
+      {#if submitError}
+        <p class="text-white" role="alert">{submitError}</p>
+      {/if}
     </div>
   </div>
 </div>

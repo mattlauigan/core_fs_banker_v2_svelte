@@ -29,6 +29,10 @@ npm run dev
 npm run dev -- --open
 ```
 
+## Local mock authentication
+
+Set `PUBLIC_APP_URL=http://127.0.0.1:3001` in `.env`, then run `npm run mock:auth` and `npm run dev` in separate terminals. Open `/auth/register` and enter a username and terminal ID. Continue to login and enter a username and password. Both endpoints return fixed demo responses for any nonempty inputs.
+
 ## Building
 
 To create a production version of your app:

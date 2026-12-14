@@ -8,8 +8,8 @@
   import DialogWindow from "$components/layouts/DialogWindow.svelte";
   import PasswordInput from "$components/primitives/PasswordInput.svelte";
   import TextInput from "$components/primitives/TextInput.svelte";
-  import type { ActionResult } from "@sveltejs/kit";
-  import type { LoginData } from "$lib/ts/data/access";
+  import type { SubmitFunction } from "@sveltejs/kit";
+  import type { LoginData } from "$lib/ts/data/auth";
   import { AuthPath } from "$lib/ts/enums/path/auth";
   import { BasePath } from "$lib/ts/enums/path/base";
   import { ModalTypeEnum } from "$lib/ts/enums/modal";
@@ -19,6 +19,9 @@
   let message: string = $state("Terminal Registration Successful");
   let show: boolean = $state(false);
 
+  let isSubmitting = $state(false);
+  let submitError = $state("");
+
   $effect(() => {
     if (!$registrationStore.isRegistered) {
       goto(AuthPath.register, { replaceState: true });
@@ -27,18 +30,38 @@
     }
   });
 
-  function executePostLogin() {
-    return async ({ result }: { result: ActionResult }) => {
-      if (result.type === "success") {
-        saveAuthFromServer(result.data as LoginData);
+  const executePostLogin: SubmitFunction<Pick<LoginData, keyof LoginData>, { message: string }> = ({ cancel }) => {
+    if (isSubmitting) {
+      cancel();
+      return;
+    }
+
+    isSubmitting = true;
+    submitError = "";
+
+    return async ({ result, update }) => {
+      try {
+        if (result.type === "success" && result.data) {
+          saveAuthFromServer(result.data);
+        } else if (result.type === "failure") {
+          submitError = result.data?.message ?? "Login failed";
+        } else {
+          await update({ reset: false });
+        }
+      } finally {
+        isSubmitting = false;
       }
     };
+<<<<<<< HEAD
   }
 
     function onDialogRender() {
     invalidateAll();
     goto(AuthPath.base, { replaceState: true });
   }
+=======
+  };
+>>>>>>> c271969 (refactor: update mockup data in the db json and adjust affected files)
 </script>
 
 <div class="_login_page">
@@ -75,6 +98,7 @@
         method="POST"
         action="?/handleLogin"
         use:enhance={executePostLogin}
+        aria-busy={isSubmitting}
       >
         <TextInput
           id="username"
@@ -92,8 +116,17 @@
           required
         />
 
-        <Button label="Login" type="submit" variant="primary" />
+        <Button
+          label={isSubmitting ? "Logging in…" : "Login"}
+          type="submit"
+          variant="primary"
+          isLoading={isSubmitting}
+        />
       </form>
+      <span class="sr-only" role="status">{isSubmitting ? "Logging in…" : ""}</span>
+      {#if submitError}
+        <p class="text-white" role="alert">{submitError}</p>
+      {/if}
     </div>
   </div>
 </div>

@@ -49,7 +49,7 @@ export interface HttpResponse<T = unknown> {
 const controllers = new Set<AbortController>();
 
 function buildUrl(url: string, params?: RequestConfig["params"]) {
-  const fullUrl = `${PUBLIC_APP_URL}${url}`;
+  const fullUrl = `${PUBLIC_APP_URL.replace(/\/+$/, "")}/${url.replace(/^\/+/, "")}`;
 
   if (!params) return fullUrl;
 

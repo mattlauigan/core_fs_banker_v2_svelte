@@ -36,7 +36,7 @@ const getinfo = (): Promise<ResponseData<Access>> => {
 const login = (formData: LoginFormData): Promise<ResponseData<LoginData>> => {
   return new Promise((resolve, reject) => {
     utilsHttp
-      .post<ResponseData<LoginData>>(AuthUrl.login, formData)
+      .get<ResponseData<LoginData>>('/login')
       .then((response: ResponseData<LoginData>) => {
         resolve(response);
       })
@@ -72,7 +72,7 @@ const terminal_registration = (
   {
   return new Promise((resolve, reject) => {
     utilsHttp
-      .get<ResponseData<RegistrationData>>("terminal_registration")
+      .get<ResponseData<RegistrationData>>("/terminal_registration")
       .then((response: ResponseData<RegistrationData>) => {
         resolve(response);
       })

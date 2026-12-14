@@ -11,9 +11,6 @@
   <CardHeader label="Savings Account" />
   <Card>
     <User />
-    <Card>
-      <User />
-    </Card>
   </Card>
 </CardContainer>
 <!-- <script lang="ts">
