@@ -19,7 +19,7 @@
 
 <svelte:window onscroll={handleScroll} />
 
-<div class="_card_header_wrapper" class:_scrolled={scrolled}>
+<div class="_card_header_wrapper _view_inset" class:_scrolled={scrolled}>
   <h1 class="_card_header_label">{label}</h1>
   <p class="_card_header_subtitle">
     {newPathString}/<strong>{route}</strong>
@@ -30,7 +30,7 @@
   @import "tailwindcss";
 
   ._card_header_wrapper {
-    @apply sticky top-16 transition-all duration-300 ease-linear px-34 py-2.5;
+    @apply sticky top-16 transition-[top,background-color] duration-300 ease-linear py-2.5;
   }
 
   ._card_header_wrapper._scrolled {

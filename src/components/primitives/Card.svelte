@@ -9,14 +9,6 @@
   let { children, className }: Props = $props();
 </script>
 
-<div class={className || "_card_wrapper"}>
+<div class={className || "_view_inset"}>
   {@render children()}
 </div>
-
-<style>
-  @import "tailwindcss";
-
-  ._card_wrapper {
-    @apply px-32;
-  }
-</style>

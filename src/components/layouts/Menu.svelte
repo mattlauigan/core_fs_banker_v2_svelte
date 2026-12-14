@@ -37,17 +37,19 @@
 </script>
 
 <div class="_categories_nav">
-  {#each Categories as category}
-    <p
-      onmouseenter={() => openCategory(category.name)}
-      class="_category_item {category.name.toLowerCase() ===
-      activeCategory?.name.toLowerCase()
-        ? '_active'
-        : ''} {isScrolled ? '_scrolled' : ''}"
-    >
-      {category.name}
-    </p>
-  {/each}
+  <div class="_categories_list">
+    {#each Categories as category}
+      <p
+        onmouseenter={() => openCategory(category.name)}
+        class="_category_item {category.name.toLowerCase() ===
+        activeCategory?.name.toLowerCase()
+          ? '_active'
+          : ''} {isScrolled ? '_scrolled' : ''}"
+      >
+        {category.name}
+      </p>
+    {/each}
+  </div>
 
   {#if isSubmenu && activeCategory && activeCategory.roots.length > 0}
     <div class="_sub_menu_container _expanded" role="button" tabindex="0">

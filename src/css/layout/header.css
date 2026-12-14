@@ -1,9 +1,9 @@
 header {
-  @apply fixed top-0 left-0 box-border flex flex-col w-screen bg-[--color-bg-01] z-50 translate-x-0 shadow-md;
+  @apply fixed top-0 left-0 box-border flex flex-col w-full bg-[--color-bg-01] z-50 translate-x-0 shadow-md;
 }
 
 ._header_container {
-  @apply relative flex justify-around px-6 h-12 transition-colors duration-1000 ease-linear bg-background-c-01 pb-1.5;
+  @apply relative flex justify-between h-12 transition-colors duration-1000 ease-linear bg-background-c-01 pb-1.5;
 }
 
 ._header_container._scrolled {
@@ -11,7 +11,11 @@ header {
 }
 
 ._categories_nav {
-  @apply flex justify-around gap-4 h-full items-end;
+  @apply flex min-w-0 h-full items-end;
+}
+
+._categories_list {
+  @apply flex gap-4 overflow-x-auto whitespace-nowrap;
 }
 
 ._category_item {

@@ -43,7 +43,7 @@
   }
 </script>
 
-<div class="_group_vr w-19/20">
+<div class="_group_vr w-full">
   <Table data={paginatedData} {columns} {actions}>
     <Pagination
       page={currentPage}

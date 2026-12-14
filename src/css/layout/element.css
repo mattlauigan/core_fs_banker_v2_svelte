@@ -1,3 +1,7 @@
+._view_inset {
+  padding-inline: clamp(1rem, 6vw, 8rem);
+}
+
 ._group_hr {
   @apply flex flex-row gap-4 my-6;
 }

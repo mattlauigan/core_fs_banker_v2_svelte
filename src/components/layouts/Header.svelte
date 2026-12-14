@@ -34,14 +34,14 @@
 <svelte:window onscroll={handleScroll} />
 
 <header class:shadow-none={menuStates.category !== "default" || isUserPanel}>
-  <div class="_header_container" class:_scrolled={scrolled}>
-    <div class='flex h-full items-end'>
+  <div class="_header_container _view_inset" class:_scrolled={scrolled}>
+    <div class='flex h-full shrink-0 items-end'>
       <span>
         <a href="/">
           <img
             src={!scrolled ? companyLogo : companyLogoDark}
             alt="Organization"
-            class="h-10 w-auto"
+            class="h-7 w-auto sm:h-10"
           />
         </a>
       </span>
