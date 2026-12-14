@@ -25,6 +25,9 @@ vite.config.ts.timestamp-*
 # Package
 package-lock.json
 
+# Logs
+*.log
+
 # Local agent instructions
 /AGENTS.md
 /src/api/api-architect.md
