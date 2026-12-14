@@ -24,3 +24,11 @@ vite.config.ts.timestamp-*
 
 # Package
 package-lock.json
+
+# Local agent instructions
+/AGENTS.md
+/src/api/api-architect.md
+/src/components/ui-builder.md
+/src/features/feature-weaver.md
+/src/mocks/qa-sentinel.md
+/src/routes/auth-guardian.md
